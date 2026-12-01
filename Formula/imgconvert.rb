@@ -15,7 +15,6 @@ class Imgconvert < Formula
   desc "Local image converter with privacy checks and pixel redaction"
   homepage "https://github.com/grandAdmiralThrawn777/imgconvert"
   url "https://github.com/grandAdmiralThrawn777/imgconvert/releases/download/v0.3.1/imgconvert-0.3.1.tar.gz"
-  version "0.3.1"
   sha256 "c96d73f5bf329067c4484af1c188456ede15d49bb8246d3e63fd3c58e4e1a83c"
   license "Apache-2.0"
 
@@ -33,10 +32,10 @@ class Imgconvert < Formula
     %w[--redact --inspect-metadata --verify-metadata --random-name --sha256 --limit].each do |flag|
       assert_match flag, help
     end
-    system "#{Formula["imagemagick"].opt_bin}/magick", "-size", "4x4", "xc:red", "source.png"
+    system "#{formula_opt_bin("imagemagick")}/magick", "-size", "4x4", "xc:red", "source.png"
     assert_match "frame count: 1", shell_output("#{bin}/imgconvert source.png --inspect-metadata")
     system bin/"imgconvert", "source.png", "--to", "png", "--random-name",
            "--redact", "1x1+0+0", "--verify-metadata", "--sha256"
-    assert_equal 1, Dir["[0-9a-f]" * 32 + ".png"].length
+    assert_equal 1, Dir[("[0-9a-f]" * 32) + ".png"].length
   end
 end
