@@ -12,10 +12,11 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 class Imgconvert < Formula
-  desc "Local image converter with metadata stripping and pixel redaction"
+  desc "Local image converter with privacy checks and pixel redaction"
   homepage "https://github.com/grandAdmiralThrawn777/imgconvert"
-  url "https://github.com/grandAdmiralThrawn777/imgconvert/releases/download/v0.2.0/imgconvert-0.2.0.tar.gz"
-  sha256 "ea2b6e0c4fc1ac4bb4cb3bb3b78574065c70990078c3ee44a2cdf1eeded2257a"
+  url "https://github.com/grandAdmiralThrawn777/imgconvert/releases/download/v0.3.1/imgconvert-0.3.1.tar.gz"
+  version "0.3.1"
+  sha256 "c96d73f5bf329067c4484af1c188456ede15d49bb8246d3e63fd3c58e4e1a83c"
   license "Apache-2.0"
 
   depends_on "imagemagick"
@@ -28,6 +29,14 @@ class Imgconvert < Formula
 
   test do
     assert_match "imgconvert #{version}", shell_output("#{bin}/imgconvert --version")
-    assert_match "--redact", shell_output("#{bin}/imgconvert --help")
+    help = shell_output("#{bin}/imgconvert --help")
+    %w[--redact --inspect-metadata --verify-metadata --random-name --sha256 --limit].each do |flag|
+      assert_match flag, help
+    end
+    system "#{Formula["imagemagick"].opt_bin}/magick", "-size", "4x4", "xc:red", "source.png"
+    assert_match "frame count: 1", shell_output("#{bin}/imgconvert source.png --inspect-metadata")
+    system bin/"imgconvert", "source.png", "--to", "png", "--random-name",
+           "--redact", "1x1+0+0", "--verify-metadata", "--sha256"
+    assert_equal 1, Dir["[0-9a-f]" * 32 + ".png"].length
   end
 end
