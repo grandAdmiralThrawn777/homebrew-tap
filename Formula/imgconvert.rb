@@ -15,7 +15,6 @@ class Imgconvert < Formula
   desc "Local image converter with metadata stripping and pixel redaction"
   homepage "https://github.com/grandAdmiralThrawn777/imgconvert"
   url "https://github.com/grandAdmiralThrawn777/imgconvert/releases/download/v0.2.0/imgconvert-0.2.0.tar.gz"
-  version "0.2.0"
   sha256 "ea2b6e0c4fc1ac4bb4cb3bb3b78574065c70990078c3ee44a2cdf1eeded2257a"
   license "Apache-2.0"
 
